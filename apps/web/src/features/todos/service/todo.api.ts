@@ -1,0 +1,13 @@
+import { api } from "../../../lib/api";
+import type { Todo } from "../types";
+
+const getTodos = async(): Promise<Todo[]>=>{
+
+    const res = await api.get<{ todos: Todo[] }>("/todos")
+    return res.data.todos
+
+}
+
+export {
+    getTodos
+}
