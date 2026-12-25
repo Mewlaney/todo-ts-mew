@@ -31,4 +31,33 @@ const getTodos = (req: Request, res: Response) => {
 
 }
 
-export { getTodos };
+const addTodo = (req: Request, res: Response) => {
+  const title = req.body?.title;
+
+  if (typeof title !== "string" || title.trim() === "") {
+    return res.status(400).json({
+      message: "Invalid title",
+    });
+  }
+
+
+
+  const newTodo = {
+    id : crypto.randomUUID(),
+    title: title.trim(),
+    done: false,
+    createdAt: new Date().toISOString(),
+  }
+
+  todos.push(newTodo);
+
+  res.status(201).json({
+    message: "Todo added successfully",
+    todo: newTodo
+  });
+}
+
+
+
+
+export { getTodos, addTodo };
