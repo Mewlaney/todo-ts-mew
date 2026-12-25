@@ -8,7 +8,7 @@ type Todo =  {
   createdAt: string;
 };
 
-const todos: Todo[] = [
+let todos: Todo[] = [
   {
     id: "1",
     title: "Buy milk",
@@ -61,7 +61,7 @@ const addTodo = (req: Request, res: Response) => {
 const updateTodo = (req : Request , res : Response)=>{
 
   const done = req.body?.done
-  const id = req.params?.todoId
+  const todoId = req.params?.todoId
 
  
 
@@ -71,7 +71,7 @@ const updateTodo = (req : Request , res : Response)=>{
     })
   }
 
- const todo = todos.find((todo)=>todo.id === id)
+ const todo = todos.find((todo)=>todo.id === todoId)
 
 
  if(!todo){
@@ -84,10 +84,28 @@ const updateTodo = (req : Request , res : Response)=>{
 
   res.status(200).json({
     message : "Task completed", 
-    todo : todos.find((todo)=>todo.id === id)
+    todo : todos.find((todo)=>todo.id === todoId)
   })
 
 }
 
+const deleteTodo = (req : Request , res : Response)=>{
 
-export { getTodos, addTodo, updateTodo };
+  const todoId = req.params?.todoId
+
+  const todo = todos.find((todo)=> todo.id === todoId)
+
+  if(!todo){
+   return  res.status(404).json({
+      message : "nothing to delete mf"
+    })
+  }
+
+   todos = todos.filter((todo)=> todo.id !== todoId)
+  
+  return res.status(204).send()
+ 
+}
+
+
+export { getTodos, addTodo, updateTodo, deleteTodo  };
