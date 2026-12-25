@@ -1,10 +1,17 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { Todo } from "./types";
-import { getTodos , addTodos } from "./service/todo.api";
+import { getTodos , addTodos,deleteTodo } from "./service/todo.api";
 
 
 export const fetchTodos = createAsyncThunk("todos/fetch" , getTodos)
 export const createTodos = createAsyncThunk("todo/create" , addTodos)
+export const removeTodo = createAsyncThunk("todo/remove", async(id:string)=>{
+    // the id you pass in
+    console.log("inside remove todo")
+    await deleteTodo(id);    // 1. delete it in the database
+    return id;               // 2. hand the id to the slice so that we can remove it from our redux state
+  })
+
 type initialState = {
     todos : Todo[],
     loading : boolean,
@@ -52,7 +59,22 @@ const todoSlice = createSlice({
                 state.loading = false
                 state.error = "cannot add todo "
             })
+            .addCase(removeTodo.pending , (state)=>{
+              
+                 state.error = null
+            })
+            .addCase(removeTodo.fulfilled , (state, action)=>{
+                state.todos = state.todos.filter((todo)=> action.payload !== todo.id)
+            })
+            .addCase(removeTodo.rejected, (state)=>{
+                state.error = "cannot remove todo "
+            })
+            
+            
+        
+            
         }
 })
 
 export default todoSlice.reducer
+

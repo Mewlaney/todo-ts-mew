@@ -3,7 +3,7 @@ import { useEffect, useState } from "react"
 import useTodos from "../features/todos/hook/useTodos";
 const App = () => {
 
-  const { todos, handleGetTodos , handleAddTodos } = useTodos();
+  const { todos, handleGetTodos , handleAddTodos , handleRemoveTodo} = useTodos();
   const [title , setTitle] = useState("")
 
 
@@ -18,6 +18,8 @@ const App = () => {
     handleAddTodos(title)
   }
 
+
+
   return (
     <div>
 
@@ -28,7 +30,10 @@ const App = () => {
 
     <div>
   <li>
-     {todo.title}is completed :  {todo.done ? "true " : "false"}
+     {todo.title}is completed :  {todo.done ? "true " : "false"} <button onClick={()=>{
+      handleRemoveTodo(todo.id)
+     }}>Delete</button>
+     
     </li>
 
     </div>
