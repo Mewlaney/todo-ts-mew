@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
-
+import Todo from "../models/todo.model.js";
+import { after } from "node:test";
 
 type Todo =  {
   id: string
@@ -8,22 +9,24 @@ type Todo =  {
   createdAt: string;
 };
 
-let todos: Todo[] = [
-  {
-    id: "1",
-    title: "Buy milk",
-    done: false,
-    createdAt: "2026-12-25T01:00:00.000Z",
-  },
-  {
-    id: "2",
-    title: "Learn TypeScript",
-    done: true,
-    createdAt: "2026-12-25T01:30:00.000Z",
-  },
-];
+// let todos: Todo[] = [
+//   {
+//     id: "1",
+//     title: "Buy milk",
+//     done: false,
+//     createdAt: "2026-12-25T01:00:00.000Z",
+//   },
+//   {
+//     id: "2",
+//     title: "Learn TypeScript",
+//     done: true,
+//     createdAt: "2026-12-25T01:30:00.000Z",
+//   },
+// ];
 
-const getTodos = (req: Request, res: Response) => {
+const getTodos = async(req: Request, res: Response) => {
+
+  const todos = await Todo.find({})
 
     res.status(200).json({
         todos : todos
@@ -31,7 +34,7 @@ const getTodos = (req: Request, res: Response) => {
 
 }
 
-const addTodo = (req: Request, res: Response) => {
+const addTodo = async(req: Request, res: Response) => {
   const title = req.body?.title;
 
   if (typeof title !== "string" || title.trim() === "") {
@@ -49,16 +52,16 @@ const addTodo = (req: Request, res: Response) => {
     createdAt: new Date().toISOString(),
   }
 
-  todos.push(newTodo);
+  const response = await Todo.create(newTodo)
 
   res.status(201).json({
     message: "Todo added successfully",
-    todo: newTodo
+    todo: response
   });
 }
 
 
-const updateTodo = (req : Request , res : Response)=>{
+const updateTodo = async(req : Request , res : Response)=>{
 
   const done = req.body?.done
   const todoId = req.params?.todoId
@@ -71,7 +74,7 @@ const updateTodo = (req : Request , res : Response)=>{
     })
   }
 
- const todo = todos.find((todo)=>todo.id === todoId)
+ const todo = await Todo.findByIdAndUpdate(todoId , {done} , {returnDocument : "after"})
 
 
  if(!todo){
@@ -80,28 +83,22 @@ const updateTodo = (req : Request , res : Response)=>{
     })
  }
 
- todo.done = done
+
 
   res.status(200).json({
     message : "Task completed", 
-    todo : todos.find((todo)=>todo.id === todoId)
+    todo : todo
   })
 
 }
 
-const deleteTodo = (req : Request , res : Response)=>{
+const deleteTodo = async(req : Request , res : Response)=>{
 
   const todoId = req.params?.todoId
 
-  const todo = todos.find((todo)=> todo.id === todoId)
+  const todos = await Todo.findByIdAndDelete(todoId)
 
-  if(!todo){
-   return  res.status(404).json({
-      message : "nothing to delete mf"
-    })
-  }
-
-   todos = todos.filter((todo)=> todo.id !== todoId)
+  
   
   return res.status(204).send()
  
