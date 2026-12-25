@@ -1,11 +1,9 @@
 
-import { useEffect, useState } from "react"
-import { getTodos } from "../features/todos/service/todo.api"
-import type{ Todo } from "../features/todos/types";
+import { useEffect } from "react"
 import useTodos from "../features/todos/hook/useTodos";
 const App = () => {
 
-  const { todos, loading, error, handleGetTodos } = useTodos();
+  const { todos, handleGetTodos } = useTodos();
 
 
   useEffect(()=>{
