@@ -58,6 +58,36 @@ const addTodo = (req: Request, res: Response) => {
 }
 
 
+const updateTodo = (req : Request , res : Response)=>{
+
+  const done = req.body?.done
+  const id = req.params?.todoId
+
+ 
+
+  if(typeof(done)!== "boolean" || done === null ){
+    return res.status(400).json({
+      message : "Invalid request send either true or false "
+    })
+  }
+
+ const todo = todos.find((todo)=>todo.id === id)
 
 
-export { getTodos, addTodo };
+ if(!todo){
+    return res.status(400).json({
+      message : "todo not found || Invalid todo id "
+    })
+ }
+
+ todo.done = done
+
+  res.status(200).json({
+    message : "Task completed", 
+    todo : todos.find((todo)=>todo.id === id)
+  })
+
+}
+
+
+export { getTodos, addTodo, updateTodo };
