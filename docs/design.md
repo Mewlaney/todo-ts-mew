@@ -77,10 +77,10 @@ docs/
 ## Build order
 One branch and pull request per step.
 
-- [ ] 1. `GET /todos`
-- [ ] 2. `POST /todos` with validation
-- [ ] 3. `PATCH` and `DELETE`
-- [ ] 4. Split into routes and controllers
+- [x] 1. `GET /todos`
+- [x] 2. `POST /todos` with validation
+- [x] 3. `PATCH` and `DELETE`
+- [x] 4. Split into routes and controllers
 - [ ] 5. MongoDB (add a service layer when rules grow)
 - [ ] 6. React web app, with shared types in `packages/shared`
 
