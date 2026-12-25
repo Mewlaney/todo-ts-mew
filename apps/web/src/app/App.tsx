@@ -2,20 +2,16 @@
 import { useEffect, useState } from "react"
 import { getTodos } from "../features/todos/service/todo.api"
 import type{ Todo } from "../features/todos/types";
+import useTodos from "../features/todos/hook/useTodos";
 const App = () => {
 
-  const [todos , setTodos] = useState<Todo[]>([]);
+  const { todos, loading, error, handleGetTodos } = useTodos();
+
 
   useEffect(()=>{
-    const loadtodos =   async()=>{
-          const data = await getTodos()
-         setTodos(data)
-         console.log(data)
-      }
+    handleGetTodos();
 
-      loadtodos()
-
-  }, [])
+  }, [handleGetTodos])
   
 
   return (
