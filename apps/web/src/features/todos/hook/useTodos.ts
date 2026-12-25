@@ -1,7 +1,7 @@
 
 import { useCallback } from "react";
 import { useAppDispatch , useAppSelector } from "../../../app/store"
-import { fetchTodos, createTodos } from "../todo.slice";
+import { fetchTodos, createTodos , removeTodo} from "../todo.slice";
 
 
 
@@ -20,9 +20,12 @@ const useTodos = ()=>{
           await dispatch(createTodos(title))
      } , [dispatch])
 
+     const handleRemoveTodo = useCallback(async(id : string)=>{
+        await dispatch(removeTodo(id))
+   }, [dispatch])
   
 
-     return { todos, loading, error, handleGetTodos, handleAddTodos };
+     return { todos, loading, error, handleGetTodos, handleAddTodos, handleRemoveTodo };
 }
 
 export default useTodos

@@ -14,7 +14,15 @@ const addTodos = async(title : string):Promise<Todo>=>{
     return response.data.todo;
 }
 
+const deleteTodo = async(id:string):Promise<void>=>{
+
+
+await api.delete(`/todos/${id}`)
+
+}
+
 export {
     getTodos, 
-    addTodos
+    addTodos, 
+    deleteTodo
 }
