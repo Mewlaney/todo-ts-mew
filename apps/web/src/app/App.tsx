@@ -1,9 +1,10 @@
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import useTodos from "../features/todos/hook/useTodos";
 const App = () => {
 
-  const { todos, handleGetTodos } = useTodos();
+  const { todos, handleGetTodos , handleAddTodos } = useTodos();
+  const [title , setTitle] = useState("")
 
 
   useEffect(()=>{
@@ -12,8 +13,15 @@ const App = () => {
   }, [handleGetTodos])
   
 
+  const submitAddForm = ()=>{
+
+    handleAddTodos(title)
+  }
+
   return (
     <div>
+
+
      todos are : 
 {
   todos.map((todo)=>(
@@ -29,6 +37,16 @@ const App = () => {
   ))
 }
 
+<form onSubmit={submitAddForm} >
+<input 
+type="text"
+value={title}
+onChange={(e) => setTitle(e.target.value)}
+/>
+<button type="submit">
+  add todo
+</button>
+</form>
     </div>
   )
 }

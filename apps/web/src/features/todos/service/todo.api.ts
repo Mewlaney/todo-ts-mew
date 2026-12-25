@@ -8,6 +8,13 @@ const getTodos = async(): Promise<Todo[]>=>{
 
 }
 
+
+const addTodos = async(title : string):Promise<Todo>=>{
+    const response = await api.post<{todo:Todo}>("/todos",{title} )
+    return response.data.todo;
+}
+
 export {
-    getTodos
+    getTodos, 
+    addTodos
 }
