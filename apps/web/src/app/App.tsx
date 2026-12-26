@@ -24,13 +24,13 @@ const App = () => {
     <div>
 
 
-     todos are : 
+     Todos are : 
 {
   todos.map((todo)=>(
 
     <div key={todo.id}>
   <li>
-     {todo.title}is completed :  {todo.done ? "true " : "false"} <button onClick={()=>{
+     {todo.title}  (is completed) :  {todo.done ? "true " : "false"} <button onClick={()=>{
       handleRemoveTodo(todo.id)
      }}>Delete</button>
      <input
