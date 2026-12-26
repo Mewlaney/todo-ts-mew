@@ -21,8 +21,16 @@ await api.delete(`/todos/${id}`)
 
 }
 
+const updateTodo = async({id,done }:{id : string , done:boolean})=>{
+
+    const response = await api.patch<{ todo: Todo }>(`/todos/${id}`, {done})
+    return response.data.todo
+
+}
+
 export {
     getTodos, 
     addTodos, 
-    deleteTodo
+    deleteTodo, 
+    updateTodo
 }
